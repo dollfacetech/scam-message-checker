@@ -1,0 +1,108 @@
+<html>
+    
+    <head>
+
+        
+        <title>Scam Message Checker</title>
+        <style>
+
+
+    body {
+        font-family: Arial, sans-serif;
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+    }
+    textarea {
+        width: 100%;
+    }
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+#result {
+    margin-top: 20px;
+    padding: 5px 20px;
+    border-radius: 10px;
+}
+.high{background-color: #ffe0e0;}
+    .medium{ background-color: #fff3cd;}
+    .low{ background-color: #e0f5e0;}
+}
+    </style>
+
+        </head>
+
+
+        
+    <body>
+        <div class="container">
+        <h1>Scam Message Checker</h1>
+        <p> Paste a suspicious text or email below.  This tool checks 
+            for common scam red flags and explains what it finds.
+            Your message stays in your browser and is not sent or stored anywhere else.  </p>
+
+            <label> Paste the message here:</label><br>
+            <textarea id="message" rows="8" cols="50" placeholder="Place the suspicious text here.."></textarea><br><br>
+<button id="checkBtn">Check Message</button>
+<div id="result"></div>
+</div>
+
+<script>
+document.getElementById('checkBtn').addEventListener('click', function() {
+
+    
+    // Simple scam detection logic (for demonstration purposes)
+    let text = document.getElementById('message').value.toLowerCase();
+    let score = 0;
+    let reasons = [];
+
+    function check(words, points, reason){
+        for (let word of words) {
+            if (text.includes(word)) {
+                score = score + points;
+                reasons.push(reason);
+                break;
+        }
+    }
+}
+
+check (["urgent", "act now", "immediately", "within 24 hours", "account will be deleted","final notice"], 2, "It rushes you to act fast.");
+check (["gift card", "crypto", "bitcoin", "wire transfer", "zelle", "cash app"], 3, "It asks for a payment method scammers love.");
+check (["password", "verification code", "social security number", "card number"], 3, "It asks for secret information.");
+
+if (text.includes("http") || text.includes("bit.ly")) {
+    score = score +2;
+    reasons.push("It contains a link, don't click it - check through a website or number you already trust.");
+
+}
+
+let level = "Low risk";
+if (score >= 5) {
+    level = "High risk";
+} else if (score >= 2) {
+    level = "Medium risk";
+}
+let message = " No common red flags found.  That does not guarantee it is safe.";
+if (reasons.length > 0) {
+    message = reasons.join("<br>");
+}
+
+let box = document.getElementById('result');
+if (level === "High risk"){
+    box.className = "high";}
+else if (level === "Medium risk"){
+    box.className = "medium";}
+else {
+    box.className = "low";}
+
+document.getElementById('result').innerHTML = "<h2>" + level + " (score: " + score + ")</h2><p>" + message + "</p>";
+});
+
+</script>
+
+
+        </body>
+        </html>
